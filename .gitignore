@@ -1,0 +1,9 @@
+/target
+/dist
+**/*.rs.bk
+*.pdb
+*.exe
+!docs/*.exe
+.vs/
+.idea/
+*.user
