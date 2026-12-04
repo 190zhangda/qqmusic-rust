@@ -256,6 +256,7 @@ impl ProtocolClient {
                 )
                 .await
             }
+            PlaylistId::Radar => bail!("专属雷达请使用 radar_tracks 按页码加载"),
             PlaylistId::Album { mid } => {
                 self.call(
                     "music.musichallAlbum.AlbumSongList",
@@ -352,6 +353,7 @@ impl ProtocolClient {
             | PlaylistId::Album { .. } => {
                 bail!("该媒体集合不使用歌单详情接口")
             }
+            PlaylistId::Radar => bail!("专属雷达需按页码分页加载"),
         };
         let mut param = json!({
             "disstid": diss_id,

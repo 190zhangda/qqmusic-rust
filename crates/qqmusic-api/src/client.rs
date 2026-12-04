@@ -3,6 +3,7 @@ mod charts;
 mod library;
 mod lyrics;
 mod playback;
+mod recommend;
 mod response;
 mod search;
 

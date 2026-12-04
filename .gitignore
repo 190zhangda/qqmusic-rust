@@ -1,0 +1,11 @@
+/target
+/dist
+**/*.rs.bk
+*.pdb
+*.exe
+!docs/*.exe
+.vs/
+.idea/
+*.user
+"run_out.txt"  
+"*.log"  

@@ -19,6 +19,8 @@ pub struct UserProfile {
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum PlaylistId {
     Liked,
+    /// 专属雷达：按用户口味持续生成的推荐流，分页以页码而非偏移量推进。
+    Radar,
     Created { tid: u64, dir_id: u64 },
     Favorite { diss_id: u64 },
     Recommended { diss_id: u64 },
@@ -50,6 +52,18 @@ impl Playlist {
             track_count: 0,
         }
     }
+
+    pub fn radar() -> Self {
+        Self {
+            id: PlaylistId::Radar,
+            title: "专属雷达".to_owned(),
+            cover_url: None,
+            description: "根据你的听歌口味持续更新".to_owned(),
+            owner: "QQ 音乐".to_owned(),
+            owner_avatar_url: None,
+            track_count: 0,
+        }
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -59,6 +73,14 @@ pub struct PlaylistPage {
     pub total: u64,
     pub has_more: bool,
     pub next_offset: u64,
+}
+
+/// 专属雷达一页推荐歌曲。
+#[derive(Clone, Debug)]
+pub struct RadarTrackPage {
+    pub tracks: Vec<Track>,
+    pub has_more: bool,
+    pub next_page: u64,
 }
 
 #[derive(Clone, Debug)]

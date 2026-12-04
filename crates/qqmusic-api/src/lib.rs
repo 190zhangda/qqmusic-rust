@@ -15,8 +15,8 @@ pub use account::{
 pub use client::{CdnCache, ProtocolClient};
 pub use error::{LoginError, LoginResult};
 pub use models::{
-    LyricResult, PlaybackOption, Playlist, PlaylistId, PlaylistPage, Quality, SearchAlbum,
-    SearchArtist, SearchPage, SearchResults, Track, UserProfile,
+    LyricResult, PlaybackOption, Playlist, PlaylistId, PlaylistPage, Quality, RadarTrackPage,
+    SearchAlbum, SearchArtist, SearchPage, SearchResults, Track, UserProfile,
 };
 
 /// 是否是明确的登录凭据失效错误。

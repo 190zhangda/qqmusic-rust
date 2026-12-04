@@ -4,19 +4,22 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
+use crate::equalizer::EqPreset;
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
-    /// 音质偏好。
     pub quality: String,
-    /// 缓存目录。
     pub cache_dir: String,
-    /// 缓存上限（MiB），0 表示不限制。
     pub cache_limit_mb: u64,
-    /// 设备标识，用于 QQ 音乐签名。
     pub client_guid: String,
-    /// 界面缩放。
     pub ui_scale: f32,
+    pub eq_enabled: bool,
+    pub eq_gains: [f32; 10],
+    pub eq_preamp_db: f32,
+    pub eq_preset: EqPreset,
+    pub volume: f32,
+    pub show_lyrics_panel: bool,
 }
 
 impl Default for Settings {
@@ -24,36 +27,40 @@ impl Default for Settings {
         Self {
             quality: "lossless".to_owned(),
             cache_dir: default_cache_dir().to_string_lossy().to_string(),
-            cache_limit_mb: 2048,
+            cache_limit_mb: 4096,
             client_guid: qqmusic_api::new_client_guid(),
             ui_scale: 1.0,
+            eq_enabled: false,
+            eq_gains: [0.0; 10],
+            eq_preamp_db: -3.0,
+            eq_preset: EqPreset::Flat,
+            volume: 0.8,
+            show_lyrics_panel: true,
         }
     }
 }
 
 pub fn config_dir() -> PathBuf {
-    let base = dirs_config_base();
-    base.join("QQMusicRust")
+    PathBuf::from(std::env::var("APPDATA").unwrap_or_else(|_| ".".to_owned())).join("QQMusicRust")
 }
 
-fn dirs_config_base() -> PathBuf {
-    if let Ok(appdata) = std::env::var("APPDATA") {
-        return PathBuf::from(appdata);
-    }
-    PathBuf::from(".")
+pub fn cover_cache_dir() -> PathBuf {
+    config_dir().join("covers")
 }
 
 fn default_cache_dir() -> PathBuf {
-    if let Ok(local) = std::env::var("LOCALAPPDATA") {
-        return PathBuf::from(local).join("QQMusicRust").join("cache");
-    }
-    PathBuf::from("cache")
+    PathBuf::from(std::env::var("LOCALAPPDATA").unwrap_or_else(|_| ".".to_owned()))
+        .join("QQMusicRust")
+        .join("cache")
 }
 
 impl Settings {
+    fn path() -> PathBuf {
+        config_dir().join("settings.json")
+    }
+
     pub fn load() -> Self {
-        let path = config_dir().join("settings.json");
-        std::fs::read_to_string(&path)
+        std::fs::read_to_string(Self::path())
             .ok()
             .and_then(|text| serde_json::from_str(&text).ok())
             .unwrap_or_default()
@@ -63,7 +70,7 @@ impl Settings {
         let dir = config_dir();
         let _ = std::fs::create_dir_all(&dir);
         if let Ok(text) = serde_json::to_string_pretty(self) {
-            let _ = std::fs::write(dir.join("settings.json"), text);
+            let _ = std::fs::write(Self::path(), text);
         }
     }
 
