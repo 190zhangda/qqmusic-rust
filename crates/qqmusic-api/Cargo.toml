@@ -1,0 +1,26 @@
+[package]
+name = "qqmusic-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "QQ 音乐 Web 协议客户端（签名、扫码登录、搜索、歌库、播放地址、歌词）"
+
+[dependencies]
+anyhow.workspace = true
+async-tungstenite.workspace = true
+base64.workspace = true
+bytes.workspace = true
+flate2.workspace = true
+futures-util.workspace = true
+hex.workspace = true
+rand.workspace = true
+reqwest.workspace = true
+rumqttc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time", "io-util"] }
+tokio-util.workspace = true
+uuid.workspace = true

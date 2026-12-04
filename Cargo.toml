@@ -1,0 +1,52 @@
+[workspace]
+members = ["crates/qqmusic-api", "crates/qqmusic-decrypt", "crates/qqmusic-app"]
+default-members = ["crates/qqmusic-app"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+qqmusic-api = { path = "crates/qqmusic-api" }
+qqmusic-decrypt = { path = "crates/qqmusic-decrypt" }
+
+anyhow = "1"
+async-tungstenite = { version = "0.27", default-features = false, features = [
+    "tokio-runtime",
+    "tokio-native-tls",
+] }
+base64 = "0.22"
+bytes = "1"
+eframe = "0.31"
+egui = "0.31"
+flate2 = "1"
+futures-util = "0.3"
+hex = "0.4"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = [
+    "blocking",
+    "brotli",
+    "gzip",
+    "json",
+    "native-tls",
+    "stream",
+] }
+rodio = "0.20"
+rumqttc = { version = "0.25", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+tokio-util = { version = "0.7", features = ["io"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1
+opt-level = 3

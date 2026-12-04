@@ -1,0 +1,10 @@
+[package]
+name = "qqmusic-decrypt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "QQ 音乐 QMC 加密音频（mflac/mgg）与 ekey 解密"
+
+[dependencies]
+base64.workspace = true
