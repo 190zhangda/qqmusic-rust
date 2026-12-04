@@ -17,12 +17,14 @@ pub struct Lyrics {
 
 impl Lyrics {
     /// 当前时间对应的行下标。
+    ///
+    /// 首行开始之前就让首行高亮，避免播放开头时歌词区一片空白。
     pub fn active_line(&self, time_ms: u64) -> Option<usize> {
         if self.lines.is_empty() {
             return None;
         }
         let index = self.lines.partition_point(|line| line.time_ms <= time_ms);
-        index.checked_sub(1)
+        Some(index.saturating_sub(1))
     }
 }
 
@@ -233,6 +235,7 @@ mod tests {
         let lyrics = parse("[00:01.00]a\n[00:05.00]b", None);
         assert_eq!(lyrics.active_line(500), Some(0));
         assert_eq!(lyrics.active_line(6_000), Some(1));
-        assert_eq!(lyrics.active_line(0), None);
+        // 首行开始之前也让首行高亮，避免开头空白。
+        assert_eq!(lyrics.active_line(0), Some(0));
     }
 }
